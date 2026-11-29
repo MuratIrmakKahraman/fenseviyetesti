@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
+<title>Fen Seviye Belirleme · STEM Olimpiyatı</title>
+<script src="ayar.js"></script>
+<style>
+:root { --navy:#16213B; --red:#D7263D; --blue:#3D8FD1; --green:#2F9E5E; --yellow:#E8A317; --line:#E7E0D3; --cream:#FBF8F2; --text:#3A4356; --muted:#7A8394; }
+* { box-sizing:border-box; }
+html, body { margin:0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background:var(--cream); color:var(--text); font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%; }
+.wrap { max-width:880px; margin:0 auto; padding:20px 16px 60px; }
+header.top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:18px; }
+header.top .okul { font-weight:700; color:var(--navy); font-size:14px; line-height:1.3; }
+header.top img { height:38px; }
+h1 { color:var(--navy); font-size:28px; margin:4px 0 2px; letter-spacing:-.3px; }
+.sub { color:var(--muted); font-size:14px; margin-bottom:18px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+.card h2 { font-size:17px; color:var(--navy); margin:0 0 10px; }
+label.f { display:block; font-weight:600; color:var(--navy); font-size:14px; margin:12px 0 5px; }
+input[type=text] { width:100%; font-size:17px; padding:11px 13px; border:1.5px solid #CBD2DD; border-radius:10px; background:#fff; color:var(--navy); }
+input[type=text]:focus { outline:none; border-color:var(--blue); }
+.seg { display:flex; gap:10px; flex-wrap:wrap; }
+.seg label { flex:1; min-width:150px; border:1.5px solid #CBD2DD; border-radius:10px; padding:11px 13px; cursor:pointer; display:flex; gap:9px; align-items:flex-start; font-size:15px; background:#fff; }
+.seg label.sec { border-color:var(--navy); background:#EEF2F8; }
+.seg input { margin-top:4px; flex-shrink:0; }
+details { border:1px solid var(--line); border-radius:10px; padding:10px 13px; background:var(--cream); font-size:14px; }
+details summary { cursor:pointer; font-weight:600; color:var(--navy); }
+details p { font-size:13.5px; margin:8px 0 0; }
+.chk { display:flex; gap:10px; align-items:flex-start; margin-top:12px; font-size:14.5px; cursor:pointer; }
+.chk input { width:20px; height:20px; margin-top:2px; flex-shrink:0; }
+button { font:inherit; cursor:pointer; border:0; border-radius:10px; }
+.btn { background:var(--navy); color:#fff; font-weight:700; font-size:17px; padding:13px 22px; }
+.btn:disabled { opacity:.4; cursor:not-allowed; }
+.btn.red { background:var(--red); }
+.btn.ghost { background:#fff; color:var(--navy); border:1.5px solid #CBD2DD; }
+.row { display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.msg { border-radius:10px; padding:11px 14px; font-size:15px; margin:10px 0; }
+.msg.err { background:#FDECEE; color:#9E1B2C; }
+.msg.warn { background:#FFF4DA; color:#7A5600; }
+.msg.ok { background:#E1F2E8; color:#1E6B40; }
+.hidden { display:none !important; }
+ul.rules { margin:6px 0 0; padding-left:20px; }
+ul.rules li { margin-bottom:7px; }
+video.prev { width:220px; max-width:100%; border-radius:10px; background:#000; display:block; }
+.foot2 { text-align:center; font-size:12px; color:var(--muted); margin-top:18px; }
+/* sınav */
+.bar { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; display:flex; align-items:center; gap:14px; padding:8px 14px; }
+.bar .who { flex:1; font-size:14px; line-height:1.25; min-width:0; }
+.bar .who b { display:block; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff; }
+.bar .clock { font-variant-numeric:tabular-nums; font-weight:800; font-size:24px; letter-spacing:.5px; }
+.bar .clock.low { color:#FFB4BE; }
+.bar video { width:72px; height:54px; object-fit:cover; border-radius:6px; background:#000; }
+.bar .rec { font-size:11px; color:#FFB4BE; display:flex; align-items:center; gap:5px; }
+.bar .rec i { width:8px; height:8px; border-radius:50%; background:#FF4D5E; display:inline-block; animation:blink 1.4s infinite; }
+@keyframes blink { 50% { opacity:.25; } }
+.save { font-size:12px; color:#C9D2E3; }
+.save.bad { color:#FFB4BE; font-weight:700; }
+.nav { display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; margin:12px 0; }
+.nav button { position:relative; background:#fff; border:1.5px solid #CBD2DD; color:var(--navy); font-weight:700; padding:7px 0; font-size:15px; }
+.nav button.done { background:#DDEBFA; border-color:var(--blue); }
+.nav button.flag::after { content:""; position:absolute; top:-5px; right:-5px; width:13px; height:13px; border-radius:50%; background:var(--yellow); border:2px solid #fff; }
+.nav button.cur { outline:3px solid var(--navy); outline-offset:1px; }
+.lejant { display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin:-4px 0 12px; }
+.lejant span { display:inline-flex; align-items:center; gap:6px; }
+.lejant i { width:14px; height:14px; border-radius:4px; border:1.5px solid #CBD2DD; background:#fff; display:inline-block; }
+.lejant i.d { background:#DDEBFA; border-color:var(--blue); }
+.lejant i.f { background:var(--yellow); border-color:var(--yellow); border-radius:50%; }
+.qcard { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; -webkit-user-select:none; user-select:none; }
+.qh { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.qn { width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.qh .sub { flex:1; margin:0; }
+.isaret { background:#fff; border:1.5px solid #CBD2DD; color:var(--navy); font-size:13.5px; font-weight:600; padding:7px 12px; }
+.isaret.on { background:#FFF4DA; border-color:var(--yellow); color:#7A5600; }
+.qcard .scr { overflow-x:auto; }
+.qcard img.body { width:100%; height:auto; display:block; pointer-events:none; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+.opts.one { grid-template-columns:1fr; }
+.opt { display:flex; gap:12px; align-items:center; text-align:left; background:#fff; border:2px solid #CBD2DD; padding:12px 14px; font-size:17px; color:#1B1F27; }
+.opt .L { flex-shrink:0; width:34px; height:34px; border-radius:50%; border:2px solid var(--navy); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--navy); }
+.opt.sel { border-color:var(--navy); background:#EEF2F8; }
+.opt.sel .L { background:var(--navy); color:#fff; }
+.opt img { max-width:100%; height:auto; max-height:120px; pointer-events:none; }
+.fr { display:inline-flex; flex-direction:column; align-items:center; line-height:1.05; font-weight:600; }
+.fr span:first-child { border-bottom:2px solid currentColor; padding:0 3px; }
+.ipucu { font-size:12.5px; color:var(--muted); margin-top:10px; }
+.foot { display:flex; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap; }
+.modal { position:fixed; inset:0; background:rgba(15,24,48,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:20; }
+.modal .box { background:#fff; border-radius:14px; padding:20px; max-width:460px; width:100%; }
+.big { font-size:40px; font-weight:800; color:var(--navy); text-align:center; margin:8px 0 2px; letter-spacing:-.5px; }
+.uclu { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:10px 0 14px; }
+.uclu div { border-radius:10px; padding:8px 16px; font-weight:700; font-size:16px; }
+.uclu .d { background:#E1F2E8; color:#1E6B40; } .uclu .y { background:#FDECEE; color:#9E1B2C; } .uclu .b { background:#EEF0F4; color:#4A5468; }
+.puanKutu { background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:15px; text-align:left; }
+.kaydir { display:none; font-size:12.5px; color:var(--muted); margin-top:6px; }
+@media (max-width:620px) {
+  .opts { grid-template-columns:1fr; } .nav { grid-template-columns:repeat(6, 1fr); } h1 { font-size:24px; } .bar .clock { font-size:20px; }
+  .qcard img.body { width:640px; max-width:none; } .big { font-size:30px; } .kaydir { display:block; }
+  .foot { display:grid; grid-template-columns:1fr 1fr; } .foot #bitirBtn { grid-column:1 / span 2; grid-row:2; }
+}
+@media print { body { display:none !important; } }
+</style>
+</head>
+<body>
+<noscript><div style="padding:24px;font-family:sans-serif">Bu sayfanın çalışması için tarayıcınızda JavaScript açık olmalı.</div></noscript>
+
+<!-- ============ GİRİŞ ============ -->
+<div id="giris" class="wrap">
+  <header class="top"><div class="okul">Bahçeşehir Koleji<br>Lara Kampüsü</div><img src="stem_logo.png" alt="International STEM Olympiad"></header>
+  <h1>Fen Seviye Belirleme</h1>
+  <div class="sub">STEM Olimpiyatı fen hazırlık · 20 soru · <span id="sureYazi">45</span> dakika · Bilgisayar ya da tabletten girmeniz önerilir</div>
+  <div id="durum" class="msg warn">Sınav bilgisi yükleniyor…</div>
+
+  <div id="devamKart" class="card hidden">
+    <h2>Yarım kalan sınavın var</h2>
+    <p id="devamYazi" style="margin:0 0 12px"></p>
+    <div class="row"><button class="btn" id="devamBtn">Kaldığın yerden devam et</button><button class="btn ghost" id="devamSil" style="font-size:14px;padding:10px 14px">Bu ben değilim</button></div>
+  </div>
+
+  <div id="form" class="card">
+    <h2>1. Öğrenci bilgileri</h2>
+    <label class="f">Sınıfın</label>
+    <div class="seg">
+      <label><input type="radio" name="sinif" value="3"><span>3. sınıf</span></label>
+      <label><input type="radio" name="sinif" value="4"><span>4. sınıf</span></label>
+    </div>
+    <label class="f" for="ad">Öğrencinin adı ve soyadı</label>
+    <input type="text" id="ad" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" placeholder="Örnek: Ece Yılmaz">
+    <div id="listeNot" class="ipucu hidden">Adını okul listesindeki gibi, adın ve soyadınla yaz.</div>
+
+    <h2 style="margin-top:22px">2. Veli onayı</h2>
+    <details>
+      <summary>Kişisel verilere ilişkin aydınlatma metni (okumak için tıklayın)</summary>
+      <p><b>Veri sorumlusu:</b> Bahçeşehir Koleji Lara Kampüsü. Bu çevrim içi seviye belirleme sınavı, STEM Olimpiyatı hazırlık programı kapsamında öğretmen Murat Irmak Kahraman tarafından yürütülmektedir.</p>
+      <p><b>İşlenen veriler:</b> öğrencinin adı, soyadı ve sınıfı; velinin adı ve soyadı; sınav cevapları; sınava başlama ve bitirme saatleri; sınav sayfasından ayrılma sayısı ve süresi; kullanılan cihazın türü (örneğin "Windows · Chrome"). Veli onay verirse, sınav süresince öğrencinin kamerasından yaklaşık 1–2 dakikada bir alınan fotoğraflar. Ses ve video kaydı alınmaz, ekran görüntüsü alınmaz.</p>
+      <p><b>Amaç:</b> seviye belirleme sınavını değerlendirmek, öğrencinin eksik konularını belirlemek ve sınavın öğrencinin kendi çalışmasıyla yapıldığını gözetmek.</p>
+      <p><b>Saklama ve erişim:</b> veriler öğretmenin Google hesabında (Google E-Tablolar ve Google Drive) saklanır, yalnızca öğretmen tarafından görülür, üçüncü kişilerle paylaşılmaz. Kamera fotoğrafları değerlendirme bittikten sonra, en geç 30 gün içinde silinir.</p>
+      <p><b>Haklarınız:</b> 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi kapsamındaki haklarınız (bilgi alma, düzeltme, silme vb.) için öğretmene ya da okul yönetimine başvurabilirsiniz. Kamera için onay vermek zorunlu değildir; onay vermezseniz öğrenci sınava kamerasız girer ve bu durum yalnızca öğretmene bildirilir.</p>
+    </details>
+    <div class="seg" style="margin-top:12px">
+      <label><input type="radio" name="onay" value="1"><span>Sınav süresince kameradan aralıklı fotoğraf alınmasına <b>onay veriyorum</b>.</span></label>
+      <label><input type="radio" name="onay" value="0"><span>Onay vermiyorum. Öğrenci sınava <b>kamerasız</b> girsin.</span></label>
+    </div>
+    <label class="f" for="veli">Velinin adı ve soyadı</label>
+    <input type="text" id="veli" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60">
+    <label class="chk"><input type="checkbox" id="okudum"><span>Aydınlatma metnini okudum. Yukarıdaki bilgilerin doğru olduğunu onaylıyorum.</span></label>
+    <div id="formHata" class="msg err hidden"></div>
+    <div class="row" style="margin-top:16px"><span></span><button class="btn" id="ileri">Devam</button></div>
+  </div>
+
+  <div id="hazir" class="card hidden">
+    <h2>3. Sınava hazırlan</h2>
+    <div id="kamKutu" class="hidden" style="margin-bottom:12px">
+      <video id="onizle" class="prev" autoplay muted playsinline></video>
+      <div id="kamDurum" class="msg warn" style="margin-top:8px">Kamera açılıyor… Tarayıcı izin isterse <b>İzin ver</b>'e basın.</div>
+    </div>
+    <p style="margin:0 0 6px"><b>Gençler, başlamadan önce okuyun:</b></p>
+    <ul class="rules">
+      <li>20 soru var, süren <b><span id="sureYazi2">45</span> dakika</b>. Süre "Sınava başla"ya bastığın an başlar; sayfayı kapatsan da durmaz.</li>
+      <li>Gerçek sınavdaki gibi puanlanır: <b>doğru cevap 4 puan kazandırır, yanlış cevap 1 puan götürür, boş soru puan götürmez.</b></li>
+      <li>Her işaretlediğin cevap hemen kaydedilir. Sorular arasında gezebilir, emin olmadığın soruya <b>işaret koyup</b> sonra dönebilirsin. Seçtiğin şıkka bir daha basarsan cevabın silinir.</li>
+      <li>Şekilleri dikkatle incele, soruyu sonuna kadar oku. Telefon, başka sekme ve yardım yok; bu sınav hangi konularda çalışacağımızı görmek için.</li>
+      <li id="kamKural">Sınav boyunca kameran açık kalacak ve aralıklarla fotoğraf çekilecek. Yüzün ve masan görünsün.</li>
+      <li>Sınav sayfasından çıkarsan (başka sekme, başka uygulama) bu kaydedilir. Gerçek sınavda her çıkış 0,5 puan götürüyor.</li>
+      <li>Bitirince <b>Sınavı bitir</b>'e bas; bastıktan sonra geri dönemezsin. Süre biterse cevapların kendiliğinden gönderilir.</li>
+    </ul>
+    <div id="paketDurum" class="msg warn">Sorular hazırlanıyor…</div>
+    <div id="basHata" class="msg err hidden"></div>
+    <div class="row" style="margin-top:16px"><button class="btn ghost" id="geri">Geri</button><button class="btn red" id="basla" disabled>Sınava başla</button></div>
+  </div>
+  <div class="foot2" id="surum"></div>
+</div>
+
+<!-- ============ SINAV ============ -->
+<div id="sinav" class="hidden">
+  <div class="bar">
+    <div class="who"><b id="barAd"></b><span class="save" id="kayit">Kaydedildi</span></div>
+    <div id="recBox" class="rec hidden"><i></i>kamera</div>
+    <video id="kucuk" autoplay muted playsinline class="hidden"></video>
+    <div class="clock" id="saat">--:--</div>
+  </div>
+  <div class="wrap" style="padding-top:6px">
+    <div id="uyari" class="msg warn hidden"></div>
+    <div class="nav" id="nav"></div>
+    <div class="lejant"><span><i class="d"></i>cevaplandı</span><span><i></i>boş</span><span><i class="f"></i>sonra dönmek için işaretlendi</span></div>
+    <div class="qcard" id="qcard">
+      <div class="qh"><div class="qn" id="qn">1</div><div class="sub" id="qsay"></div><button class="isaret" id="isaretBtn">İşaret koy</button></div>
+      <div class="scr"><img class="body" id="qimg" alt="" draggable="false"></div>
+      <div class="kaydir">↔ Sorunun tamamını görmek için resmi parmağınla sağa sola kaydır.</div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" id="once">← Önceki</button>
+      <button class="btn red" id="bitirBtn">Sınavı bitir</button>
+      <button class="btn ghost" id="sonra">Sonraki →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BİTTİ ============ -->
+<div id="bitti" class="wrap hidden">
+  <header class="top"><div class="okul">Bahçeşehir Koleji<br>Lara Kampüsü</div><img src="stem_logo.png" alt="International STEM Olympiad"></header>
+  <div class="card" style="text-align:center">
+    <h2 id="bittiBaslik">Sınavın tamamlandı</h2>
+    <div class="big" id="puan"></div>
+    <div class="uclu"><div class="d" id="sD"></div><div class="y" id="sY"></div><div class="b" id="sB"></div></div>
+    <div class="puanKutu" id="puanKutu"></div>
+    <p style="margin:14px 0 0">Cevapların öğretmenine ulaştı. Eksik konularını derste birlikte çalışacağız. Bu pencereyi kapatabilirsin.</p>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box">
+  <h2 style="margin:0 0 8px;color:var(--navy)">Sınavı bitirmek istiyor musun?</h2>
+  <p id="modalYazi" style="margin:0 0 14px"></p>
+  <div class="row"><button class="btn ghost" id="vazgec">Sınava dön</button><button class="btn red" id="eminim">Evet, bitir</button></div>
+</div></div>
+
+<script>
+setTimeout(function () {
+  if (!window.__md_ok) { var d = document.getElementById("durum"); d.className = "msg err"; d.innerHTML = "Bu tarayıcı sınav sayfasını çalıştıramıyor. Lütfen güncel bir Chrome, Edge ya da Safari ile açın."; }
+}, 4000);
+</script>
+<script>
+(function () {
+"use strict";
+window.__md_ok = true;
+var SURUM = "2.0";
+var API = String(window.SINAV_ADRESI || "").trim();
+var $ = function (id) { return document.getElementById(id); };
+var LS = "fsb_oturum", LSC = "fsb_cihaz";
+var st = { sinif: null, ad: "", veli: "", onay: null, kamera: false, stream: null, kimlik: null, sonu: 0, fark: 0, sure: 45,
+           sorular: [], sira: [], cevap: {}, isaret: {}, cikma: 0, disari: 0, i: 0, bitti: false, kirli: false, acik: false,
+           paket: null, paketSinif: null, gonderiliyor: false, uyarilan: {} };
+
+// ---------- yardımcılar ----------
+function depoOku(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function depoYaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function depoSil(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function cihazKimligi() {
+  var c = depoOku(LSC);
+  if (!c || typeof c !== "string") { c = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); depoYaz(LSC, c); }
+  return c;
+}
+function cihazBilgisi() {
+  var u = navigator.userAgent || "";
+  var os = /iPad/.test(u) ? "iPad" : /iPhone/.test(u) ? "iPhone" : /Android/.test(u) ? (/Mobile/.test(u) ? "Android telefon" : "Android tablet")
+         : /Windows/.test(u) ? "Windows" : /Macintosh/.test(u) ? (navigator.maxTouchPoints > 1 ? "iPad" : "Mac") : /CrOS/.test(u) ? "Chromebook" : /Linux/.test(u) ? "Linux" : "Bilinmeyen";
+  var tar = /Edg\//.test(u) ? "Edge" : /OPR\//.test(u) ? "Opera" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /Firefox\//.test(u) ? "Firefox"
+          : /CriOS|Chrome\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "tarayıcı";
+  return os + " · " + tar;
+}
+function bekle(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function api(veri, deneme) {
+  deneme = deneme || 3;
+  for (var k = 0; k < deneme; k++) {
+    try {
+      var r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(veri) });
+      var j = await r.json();
+      if (j && j.hata === "sunucu" && k < deneme - 1) { await bekle(1500 * (k + 1)); continue; }
+      return j;
+    } catch (e) { if (k < deneme - 1) await bekle(1500 * (k + 1)); }
+  }
+  return { ok: false, hata: "ag" };
+}
+var kuyruk = Promise.resolve();      // kaydetme istekleri sırayla gider; biri bitmeden diğeri başlamaz
+function sirali(fn) { var p = kuyruk.then(fn, fn); kuyruk = p.catch(function () {}); return p; }
+function fmt(ms) { return new Date(ms).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); }
+function simdi() { return Date.now() + st.fark; }
+function yaz(el, t, cls) { el.className = "msg " + cls; el.innerHTML = t; }
+function hataYazi(h, o) {
+  var m = {
+    erken: "Sınav henüz açılmadı. Açılış: " + (o && o.bas ? fmt(o.bas) : ""),
+    kapandi: "Sınav kapandı.",
+    tamamlandi: "Bu öğrenci adıyla sınav daha önce tamamlanmış. Bir sorun olduğunu düşünüyorsanız öğretmeninize yazın.",
+    bilgi_eksik: "Bilgiler eksik görünüyor. Geri dönüp sınıfı, adı ve soyadı kontrol edin.",
+    liste_yok: "Bu ad sınıf listesinde bulunamadı. Geri dönüp adını ve soyadını okul kaydındaki gibi yaz. Yine olmazsa öğretmenine yaz.",
+    liste_sinif: "Bu ad diğer sınıfın listesinde görünüyor. Geri dönüp sınıfını kontrol et.",
+    liste_belirsiz: "Bu ada benzeyen birden çok öğrenci var. Geri dönüp adını, ikinci adınla birlikte tam olarak yaz.",
+    ag: "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+    oturum: "Sınav kaydı bulunamadı. Sayfayı yenileyip tekrar deneyin.",
+    sunucu: "Sunucu şu anda yanıt veremedi. Birkaç saniye sonra tekrar deneyin."
+  };
+  return m[h] || "Bir hata oluştu. Sayfayı yenileyip tekrar deneyin.";
+}
+function sakla() {
+  if (!st.kimlik || st.bitti) return;
+  depoYaz(LS, { kimlik: st.kimlik, sinif: st.sinif, ad: st.ad, veli: st.veli, onay: st.onay, cevap: st.cevap, isaret: st.isaret, cikma: st.cikma, disari: st.disari,
+                kirli: st.kirli, son: Date.now() });
+}
+
+// ---------- giriş ----------
+$("surum").textContent = "sürüm " + SURUM;
+[].forEach.call(document.querySelectorAll(".seg input"), function (inp) {
+  inp.addEventListener("change", function () {
+    [].forEach.call(document.querySelectorAll('.seg input[name="' + inp.name + '"]'), function (x) { x.parentNode.classList.toggle("sec", x.checked); });
+  });
+});
+async function bilgiAl() {
+  var yerelMi = /^https?:\/\/(localhost|127\.0\.0\.1)[:\/]/.test(API);
+  if (!yerelMi && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(API)) {
+    yaz($("durum"), "Sınav adresi henüz ayarlanmadı ya da hatalı. (Öğretmen için: <b>ayar.js</b> dosyasındaki adres, <b>https://script.google.com/</b> ile başlayıp <b>/exec</b> ile biten web uygulaması adresi olmalı.)", "err");
+    return;
+  }
+  var b = await api({ a: "bilgi" });
+  if (!b.ok) { yaz($("durum"), hataYazi(b.hata) + ' <a href="" onclick="location.reload();return false">Yeniden dene</a>', "err"); return; }
+  st.fark = b.simdi - Date.now(); st.sure = b.sure;
+  $("sureYazi").textContent = b.sure; $("sureYazi2").textContent = b.sure;
+  $("listeNot").classList.toggle("hidden", !b.liste);
+  if (b.acik) yaz($("durum"), "Sınav açık. Kapanış: <b>" + fmt(b.bit) + "</b>. Süren " + b.sure + " dakika; kapanışa yakın başlarsan süren kapanış saatinde biter.", "ok");
+  else if (simdi() < b.bas) yaz($("durum"), "Sınav <b>" + fmt(b.bas) + "</b> saatinde açılacak ve <b>" + fmt(b.bit) + "</b> saatine kadar açık kalacak. O gün bu sayfaya yeniden gelin.", "warn");
+  else yaz($("durum"), "Sınav kapandı. Katılımınız için teşekkürler.", "err");
+}
+var eski = depoOku(LS);
+if (eski && eski.kimlik && eski.ad) {
+  $("devamKart").classList.remove("hidden");
+  $("devamYazi").textContent = eski.ad + " (" + eski.sinif + ". sınıf) için başlamış bir sınav var.";
+  $("devamBtn").onclick = function () {
+    st.sinif = eski.sinif; st.ad = eski.ad; st.veli = eski.veli; st.onay = eski.onay; st.eskiKimlik = eski.kimlik;
+    $("devamKart").classList.add("hidden"); $("form").classList.add("hidden"); hazirla();
+  };
+  $("devamSil").onclick = function () { depoSil(LS); $("devamKart").classList.add("hidden"); };
+}
+
+$("ileri").onclick = function () {
+  var s = document.querySelector("input[name=sinif]:checked");
+  var o = document.querySelector("input[name=onay]:checked");
+  var ad = $("ad").value.trim().replace(/\s+/g, " ");
+  var veli = $("veli").value.trim().replace(/\s+/g, " ");
+  var h = [];
+  if (!s) h.push("sınıfı seçin");
+  if (ad.split(" ").length < 2 || ad.length < 5) h.push("öğrencinin adını ve soyadını yazın");
+  if (!o) h.push("kamera onayı için bir seçenek işaretleyin");
+  if (veli.split(" ").length < 2 || veli.length < 5) h.push("velinin adını ve soyadını yazın");
+  if (!$("okudum").checked) h.push("aydınlatma metnini okuduğunuzu işaretleyin");
+  if (h.length) { yaz($("formHata"), "Lütfen " + h.join(", ") + ".", "err"); return; }
+  $("formHata").classList.add("hidden");
+  st.sinif = s.value; st.ad = ad; st.veli = veli; st.onay = o.value === "1";
+  var y = depoOku(LS);
+  st.eskiKimlik = y && y.kimlik ? y.kimlik : null;
+  $("form").classList.add("hidden"); $("devamKart").classList.add("hidden");
+  hazirla();
+};
+$("geri").onclick = function () { kameraKapat(); $("hazir").classList.add("hidden"); $("form").classList.remove("hidden"); $("basHata").classList.add("hidden"); };
+
+function hazirDurum() {
+  var paketTamam = st.paket && st.paketSinif === st.sinif;
+  var kamTamam = !st.onay || st.kamDenendi;
+  $("basla").disabled = !(paketTamam && kamTamam) || st.basliyor;
+}
+async function hazirla() {
+  $("hazir").classList.remove("hidden");
+  $("kamKural").classList.toggle("hidden", !st.onay);
+  $("kamKutu").classList.toggle("hidden", !st.onay);
+  st.kamDenendi = false; hazirDurum();
+  paketYukle();
+  if (!st.onay) return;
+  yaz($("kamDurum"), "Kamera açılıyor… Tarayıcı izin isterse <b>İzin ver</b>'e basın.", "warn");
+  await kameraAc();
+  if (st.kamera) { $("onizle").srcObject = st.stream; yaz($("kamDurum"), "Kamera açık. Yüzünün ve masanın göründüğünden emin ol.", "ok"); }
+  else yaz($("kamDurum"), "Kamera açılamadı. Adres çubuğundaki kilit ya da kamera simgesinden bu site için kameraya izin verip sayfayı yenileyin. Kamera yine açılmazsa sınava kamerasız girebilirsiniz; bu durum öğretmene bildirilir.", "err");
+  st.kamDenendi = true; hazirDurum();
+}
+async function kameraAc() {
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("yok");
+    st.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false });
+    st.kamera = true;
+    st.stream.getVideoTracks().forEach(function (t) { t.addEventListener("ended", kameraKoptu); });
+  } catch (e) { st.kamera = false; st.stream = null; }
+  return st.kamera;
+}
+function kameraKapat() { if (st.stream) { st.stream.getTracks().forEach(function (t) { t.removeEventListener("ended", kameraKoptu); t.stop(); }); st.stream = null; } }
+async function kameraKoptu() {
+  if (st.bitti || !st.acik) return;
+  st.stream = null; $("recBox").classList.add("hidden");
+  await bekle(2000);
+  if (st.bitti) return;
+  if (await kameraAc()) { $("kucuk").srcObject = st.stream; $("recBox").classList.remove("hidden"); }
+  else uyar("Kameran kapandı. Kameranı yeniden açamadık; sınava devam edebilirsin, bu durum öğretmenine bildirilir.", "warn");
+}
+
+// ---------- soru paketi: sınav başlamadan önce indirilir, anahtar sınav başlayınca gelir ----------
+async function paketYukle() {
+  if (st.paket && st.paketSinif === st.sinif) { yaz($("paketDurum"), "Sorular hazır. Hazır olduğunda <b>Sınava başla</b>'ya bas.", "ok"); hazirDurum(); return; }
+  var sinif = st.sinif;
+  st.paket = null; hazirDurum();
+  yaz($("paketDurum"), "Sorular indiriliyor…", "warn");
+  for (var k = 0; k < 4; k++) {
+    try {
+      var r = await fetch("s" + sinif + ".enc?v=" + SURUM);
+      if (!r.ok) throw new Error("http " + r.status);
+      var metin = (await r.text()).trim();
+      if (metin.length < 1000) throw new Error("kısa");
+      if (st.sinif !== sinif) return;
+      st.paket = metin; st.paketSinif = sinif;
+      yaz($("paketDurum"), "Sorular hazır. Hazır olduğunda <b>Sınava başla</b>'ya bas.", "ok");
+      hazirDurum();
+      return;
+    } catch (e) { await bekle(1500 * (k + 1)); }
+  }
+  yaz($("paketDurum"), 'Sorular indirilemedi. İnternet bağlantınızı kontrol edin. <a href="" id="paketTekrar">Yeniden dene</a>', "err");
+  var t = $("paketTekrar"); if (t) t.onclick = function (ev) { ev.preventDefault(); paketYukle(); };
+}
+function b64(s) { var ikili = atob(s), a = new Uint8Array(ikili.length); for (var i = 0; i < ikili.length; i++) a[i] = ikili.charCodeAt(i); return a; }
+async function coz(metin, anahtar) {
+  var ham = b64(metin);
+  var k = await crypto.subtle.importKey("raw", b64(anahtar), "AES-GCM", false, ["decrypt"]);
+  var acik = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ham.slice(0, 12) }, k, ham.slice(12));
+  return JSON.parse(new TextDecoder().decode(acik));
+}
+function rastgele(tohum) {
+  var h = 1779033703;
+  for (var i = 0; i < tohum.length; i++) { h = Math.imul(h ^ tohum.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return function () { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+function karistir(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+// ---------- başla ----------
+$("basla").onclick = async function () {
+  if (st.basliyor) return;
+  if (!window.crypto || !crypto.subtle) { yaz($("basHata"), "Bu tarayıcı sınavı açamıyor. Lütfen güncel bir Chrome, Edge ya da Safari ile deneyin.", "err"); return; }
+  st.basliyor = true; hazirDurum(); $("basla").textContent = "Hazırlanıyor…"; $("basHata").classList.add("hidden");
+  var c = await api({ a: "basla", sinif: st.sinif, ad: st.ad, veli: st.veli, onay: st.onay, kamera: st.kamera, cihaz: cihazKimligi(), cihazBilgi: cihazBilgisi(), kimlik: st.eskiKimlik || null });
+  if (!c.ok) {
+    st.basliyor = false; hazirDurum(); $("basla").textContent = "Sınava başla";
+    if (c.hata === "tamamlandi") {
+      depoSil(LS);
+      if (typeof c.dogru === "number") { bitis(c, "once"); return; }
+    }
+    yaz($("basHata"), hataYazi(c.hata, c), "err");
+    return;
+  }
+  try {
+    var paket = await coz(st.paket, c.anahtar);
+    st.kimlik = c.kimlik; st.sonu = c.sonu; st.fark = c.simdi - Date.now(); st.ad = c.ad || st.ad;
+    st.cevap = c.cevaplar || {}; st.cikma = c.cikma || 0; st.disari = c.disari || 0; st.isaret = {};
+    var yerel = depoOku(LS);
+    if (yerel && yerel.kimlik === c.kimlik) {
+      if (yerel.kirli && yerel.cevap) { st.cevap = yerel.cevap; st.kirli = true; }     // bu cihazda gönderilememiş cevap kalmışsa o geçerli
+      st.isaret = yerel.isaret || {};
+      st.cikma = Math.max(st.cikma, yerel.cikma || 0); st.disari = Math.max(st.disari, yerel.disari || 0);
+      if (c.devam && yerel.son) {                       // sayfa kapatılıp yeniden açıldıysa aradaki süre "dışarıda" sayılır
+        var ara = Math.round((Date.now() - yerel.son) / 1000);
+        if (ara >= 15) { st.cikma++; st.disari += ara; st.kirli = true; }
+      }
+    }
+    var r = rastgele(c.kimlik);
+    st.sorular = paket.questions;
+    st.sira = karistir(st.sorular.map(function (_, i) { return i; }), r);
+    st.sorular.forEach(function (q) { q.sira = karistir([0, 1, 2, 3], r); });
+    st.paket = null;
+    sakla();
+    sinaviAc();
+  } catch (e) {
+    st.basliyor = false; hazirDurum(); $("basla").textContent = "Sınava başla";
+    yaz($("basHata"), "Sorular açılamadı. Sayfayı yenileyip aynı adla tekrar girin; sınavınız kaldığı yerden devam eder.", "err");
+  }
+};
+
+// ---------- sınav ekranı ----------
+function uyar(t, cls) { yaz($("uyari"), t, cls || "warn"); }
+function sinaviAc() {
+  st.acik = true;
+  $("giris").classList.add("hidden"); $("sinav").classList.remove("hidden");
+  $("barAd").textContent = st.ad + " · " + st.sinif + ". sınıf";
+  if (st.stream) { $("kucuk").srcObject = st.stream; $("kucuk").classList.remove("hidden"); $("recBox").classList.remove("hidden"); fotoPlanla(true); }
+  navKur(); goster(0); saatIsle();
+  setInterval(saatIsle, 500);
+  setInterval(function () { kaydet(); }, 30000);
+  setInterval(function () { if (!st.bitti && !document.hidden) sakla(); }, 5000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) disariBasla(); else { disariBitir(); uyanikTut(); } });
+  window.addEventListener("blur", disariBasla);
+  window.addEventListener("focus", disariBitir);
+  window.addEventListener("pagehide", sakla);
+  window.addEventListener("beforeunload", function (e) { if (!st.bitti) { sakla(); e.preventDefault(); e.returnValue = ""; } });
+  document.addEventListener("contextmenu", function (e) { if (st.acik && !st.bitti) e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  uyanikTut();
+  if (st.kirli) kaydet();
+}
+var kilitEkran = null;
+async function uyanikTut() {                 // tablet ve telefonda ekran kendiliğinden kapanmasın
+  try { if (!st.bitti && "wakeLock" in navigator && !document.hidden) kilitEkran = await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+var disariBas = 0;
+function disariBasla() { if (!st.bitti && !disariBas) disariBas = Date.now(); }
+function disariBitir() {
+  if (!disariBas) return;
+  var sn = (Date.now() - disariBas) / 1000; disariBas = 0;
+  if (st.bitti || sn < 1.5) return;
+  st.cikma++; st.disari += Math.round(sn); st.kirli = true; sakla();
+  uyar("Sınav sayfasından çıktın. Bu kaydedildi (" + st.cikma + " kez). Gerçek sınavda her çıkış 0,5 puan götürür; lütfen sınav bitene kadar bu sayfada kal.", "warn");
+  kaydet();
+}
+function navKur() {
+  var nav = $("nav"); nav.innerHTML = "";
+  st.sira.forEach(function (qi, k) {
+    var b = document.createElement("button"); b.textContent = k + 1; b.onclick = function () { goster(k); }; nav.appendChild(b);
+  });
+}
+function navBoya() {
+  [].forEach.call($("nav").children, function (b, k) {
+    var q = st.sorular[st.sira[k]];
+    b.classList.toggle("done", st.cevap[q.n] !== undefined);
+    b.classList.toggle("flag", !!st.isaret[q.n]);
+    b.classList.toggle("cur", k === st.i);
+  });
+}
+function secenekIcerik(o) {
+  if (o.t === "img") { var im = document.createElement("img"); im.src = o.v; im.alt = ""; im.draggable = false; return im; }
+  var s = document.createElement("span");
+  if (o.t === "frac") { var p = o.v.split("/"); s.className = "fr"; var a = document.createElement("span"), b = document.createElement("span"); a.textContent = p[0]; b.textContent = p[1]; s.appendChild(a); s.appendChild(b); }
+  else s.textContent = o.v;
+  return s;
+}
+function goster(k) {
+  st.i = k;
+  var q = st.sorular[st.sira[k]];
+  $("qn").textContent = k + 1;
+  $("qsay").textContent = (k + 1) + ". soru / " + st.sorular.length;
+  $("qimg").src = q.body;
+  $("isaretBtn").classList.toggle("on", !!st.isaret[q.n]);
+  $("isaretBtn").textContent = st.isaret[q.n] ? "İşareti kaldır" : "İşaret koy";
+  var kutu = $("opts"); kutu.innerHTML = "";
+  var uzun = q.opts.some(function (o) { return o.t === "text" && o.v.length > 28; });
+  kutu.classList.toggle("one", uzun);
+  q.sira.forEach(function (oi, pos) {
+    var b = document.createElement("button");
+    b.className = "opt" + (st.cevap[q.n] === oi ? " sel" : "");
+    var L = document.createElement("span"); L.className = "L"; L.textContent = "ABCD".charAt(pos);
+    b.appendChild(L); b.appendChild(secenekIcerik(q.opts[oi]));
+    b.onclick = function () {
+      if (st.bitti) return;
+      if (st.cevap[q.n] === oi) delete st.cevap[q.n]; else st.cevap[q.n] = oi;
+      st.kirli = true; sakla(); goster(k); kaydetGecikmeli();
+    };
+    kutu.appendChild(b);
+  });
+  $("once").disabled = k === 0; $("sonra").disabled = k === st.sorular.length - 1;
+  navBoya();
+}
+$("once").onclick = function () { if (st.i > 0) { goster(st.i - 1); window.scrollTo(0, 0); } };
+$("sonra").onclick = function () { if (st.i < st.sorular.length - 1) { goster(st.i + 1); window.scrollTo(0, 0); } };
+$("isaretBtn").onclick = function () {
+  var q = st.sorular[st.sira[st.i]];
+  if (st.isaret[q.n]) delete st.isaret[q.n]; else st.isaret[q.n] = 1;
+  sakla(); goster(st.i);
+};
+
+var zamanlayici = null;
+function kayitYaz(t, kotu) { var el = $("kayit"); el.textContent = t; el.classList.toggle("bad", !!kotu); }
+function kaydetGecikmeli() { kayitYaz("Kaydediliyor…"); clearTimeout(zamanlayici); zamanlayici = setTimeout(function () { kaydet(); }, 700); }
+function kaydet() {
+  return sirali(async function () {
+    if (st.bitti || !st.kirli || !st.kimlik) return null;
+    st.kirli = false;
+    var r = await api({ a: "kaydet", kimlik: st.kimlik, cevaplar: st.cevap, cikma: st.cikma, disari: st.disari }, 2);
+    if (!r.ok) { st.kirli = true; kayitYaz("Bağlantı yok · cevapların bu cihazda saklanıyor, yeniden denenecek", true); return r; }
+    if (!st.kirli) kayitYaz("Kaydedildi");
+    sakla();
+    if (r.simdi) st.fark = r.simdi - Date.now();
+    if (r.sonu) st.sonu = r.sonu;
+    if (r.kapandi) bitis(r, "sure");
+    return r;
+  });
+}
+function saatIsle() {
+  if (st.bitti) return;
+  var kalan = Math.max(0, st.sonu - simdi());
+  var dk = Math.floor(kalan / 60000), sn = Math.floor((kalan % 60000) / 1000);
+  $("saat").textContent = (dk < 10 ? "0" : "") + dk + ":" + (sn < 10 ? "0" : "") + sn;
+  $("saat").classList.toggle("low", kalan < 5 * 60000);
+  [10, 5, 1].forEach(function (m) {
+    if (kalan <= m * 60000 && kalan > (m * 60000 - 4000) && !st.uyarilan[m]) { st.uyarilan[m] = 1; uyar("Son <b>" + m + " dakika</b>. " + (m === 1 ? "Cevapların süre bitince kendiliğinden gönderilecek." : "Boş bıraktığın ve işaret koyduğun sorulara bir daha bak."), "warn"); }
+  });
+  if (kalan <= 0 && !st.gonderiliyor) bitirGonder(true);
+}
+
+// ---------- kamera fotoğrafı ----------
+function fotoPlanla(ilk) { setTimeout(fotoCek, ilk ? 6000 : 60000 + Math.random() * 60000); }
+async function fotoCek() {
+  if (st.bitti) return;
+  try {
+    var v = $("kucuk");
+    if (st.stream && v.videoWidth > 0 && !document.hidden) {
+      var c = document.createElement("canvas"); c.width = 320; c.height = 240;
+      c.getContext("2d").drawImage(v, 0, 0, 320, 240);
+      await api({ a: "foto", kimlik: st.kimlik, resim: c.toDataURL("image/jpeg", 0.6) }, 1);
+    }
+  } catch (e) {}
+  fotoPlanla(false);
+}
+
+// ---------- bitir ----------
+$("bitirBtn").onclick = function () {
+  var bos = [], isaretli = [];
+  st.sira.forEach(function (qi, k) { var n = st.sorular[qi].n; if (st.cevap[n] === undefined) bos.push(k + 1); if (st.isaret[n]) isaretli.push(k + 1); });
+  var t = bos.length ? "Boş bıraktığın sorular: <b>" + bos.join(", ") + "</b>. " : "Bütün soruları cevapladın. ";
+  if (isaretli.length) t += "İşaret koyduğun sorular: <b>" + isaretli.join(", ") + "</b>. ";
+  $("modalYazi").innerHTML = t + "Bitirdikten sonra sınava geri dönemezsin.";
+  $("modal").classList.remove("hidden");
+};
+$("vazgec").onclick = function () { $("modal").classList.add("hidden"); };
+$("eminim").onclick = function () { $("modal").classList.add("hidden"); bitirGonder(false); };
+function bitirGonder(sureDoldu) {
+  if (st.gonderiliyor || st.bitti) return;
+  st.gonderiliyor = true;
+  $("bitirBtn").disabled = true; kayitYaz("Gönderiliyor…"); clearTimeout(zamanlayici);
+  sirali(async function () {
+    if (st.bitti) return;
+    if (sureDoldu) {
+      var t = await api({ a: "kaydet", kimlik: st.kimlik, cevaplar: st.cevap, cikma: st.cikma, disari: st.disari }, 2);
+      if (t.ok && t.kapandi) { bitis(t, "sure"); return; }
+      if (t.ok && t.sonu && t.sonu - t.simdi > 5000) {            // öğretmen ek süre vermiş: sınav sürüyor
+        st.fark = t.simdi - Date.now(); st.sonu = t.sonu; st.gonderiliyor = false; st.uyarilan = {};
+        $("bitirBtn").disabled = false; kayitYaz("Kaydedildi"); uyar("Öğretmenin sana ek süre verdi. Devam edebilirsin.", "ok");
+        return;
+      }
+    }
+    var r = await api({ a: "bitir", kimlik: st.kimlik, cevaplar: st.cevap, cikma: st.cikma, disari: st.disari, otomatik: !!sureDoldu }, 6);
+    if (!r.ok) {
+      st.gonderiliyor = false; $("bitirBtn").disabled = false; st.kirli = true;
+      kayitYaz("Gönderilemedi", true);
+      uyar("Cevapların gönderilemedi. İnternet bağlantını kontrol edip <b>Sınavı bitir</b>'e yeniden bas. Cevapların bu cihazda saklanıyor; sayfayı kapatma.", "err");
+      if (sureDoldu) setTimeout(function () { bitirGonder(true); }, 8000);
+      return;
+    }
+    bitis(r, sureDoldu ? "sure" : "bitir");
+  });
+}
+function bitis(r, neden) {
+  st.bitti = true; kameraKapat();
+  try { if (kilitEkran) kilitEkran.release(); } catch (e) {}
+  depoSil(LS);
+  $("giris").classList.add("hidden"); $("sinav").classList.add("hidden"); $("modal").classList.add("hidden"); $("bitti").classList.remove("hidden");
+  $("bittiBaslik").textContent = neden === "sure" ? "Süren doldu, cevapların gönderildi" : neden === "once" ? "Bu sınavı daha önce tamamladın" : "Sınavın tamamlandı";
+  var d = r.dogru || 0, y = r.yanlis || 0, b = r.bos || 0, p = typeof r.puan === "number" ? r.puan : 4 * d - y, c = r.cikma || 0;
+  var N = (st.sorular && st.sorular.length) || (d + y + b) || 20;
+  $("puan").textContent = N + " sorudan " + d + " doğru";
+  $("sD").textContent = d + " doğru"; $("sY").textContent = y + " yanlış"; $("sB").textContent = b + " boş";
+  $("puanKutu").innerHTML = "<b>Olimpiyat puanlamasıyla: " + p + " puan</b> (en çok " + (4 * N) + "). Hesap: " + d + " doğru × 4 − " + y + " yanlış × 1."
+    + "<br>Gerçek sınavda da yanlış cevap 1 puan götürür, boş soru götürmez. Emin olmadığın soruda şıkları eleyemiyorsan boş bırakmak daha iyidir."
+    + (c > 0 ? "<br>Sınav sayfasından <b>" + c + " kez</b> çıktın. Gerçek sınavda her çıkış 0,5 puan götürür." : "");
+  window.scrollTo(0, 0);
+}
+
+bilgiAl();
+})();
+</script>
+</body>
+</html>
